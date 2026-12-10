@@ -1,0 +1,3 @@
+# Runtime error: well-formed and name-checked, but divides by zero.
+let groups = 0;
+let per_group = 12 / groups;

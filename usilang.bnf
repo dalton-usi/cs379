@@ -1,0 +1,57 @@
+# PA 1: The USILang Grammar
+#
+# Base expressions and variables for USILang, in standard BNF.
+#
+# Lexical terminal categories (produced by the PA 2 lexer):
+#   NUMBER  -- an unsigned integer literal: one or more digits 0-9
+#   IDENT   -- an identifier: a letter or "_" followed by letters, digits, or "_",
+#              excluding the reserved keywords "let" and "const"
+# Literal tokens: "let"  "const"  "="  ";"  "+"  "-"  "*"  "/"  "("  ")"
+#
+# Design notes:
+# - Precedence is layered: <expr> (+, -) is loosest, <term> (*, /) binds tighter,
+#   <factor> (atoms, unary minus, parentheses) binds tightest.
+# - The textbook left-recursive rules
+#       <expr> ::= <expr> "+" <term> | <expr> "-" <term> | <term>
+#       <term> ::= <term> "*" <factor> | <term> "/" <factor> | <factor>
+#   are rewritten into right-recursive "tail" form so a recursive-descent /
+#   backtracking parser can walk them. The tails accept the same strings; the
+#   parser folds each tail left-to-right, so 2 - 3 - 4 still means (2 - 3) - 4.
+# - <declaration> starts with "let" and <assignment> starts with IDENT, so one
+#   token of lookahead chooses between them.
+# - Epsilon alternatives are written last so the first-match parser tries the
+#   longer alternatives before giving up on a tail.
+
+<program>     ::= <statement> <program>
+                | epsilon
+
+<statement>   ::= <declaration>
+                | <assignment>
+                | <const_declaration>
+
+<declaration> ::= "let" IDENT "=" <expr> ";"
+
+<assignment>  ::= IDENT "=" <expr> ";"
+
+# Final-project extension: constant declarations.
+# Same shape as <declaration> but introduced by the reserved word "const".
+# Whether a later assignment targets a const is a NAME-CHECK question
+# (symtable.py), not a grammar question - see PA 1 Q4.
+<const_declaration> ::= "const" IDENT "=" <expr> ";"
+
+<expr>        ::= <term> <expr_tail>
+
+<expr_tail>   ::= "+" <term> <expr_tail>
+                | "-" <term> <expr_tail>
+                | epsilon
+
+<term>        ::= <factor> <term_tail>
+
+<term_tail>   ::= "*" <factor> <term_tail>
+                | "/" <factor> <term_tail>
+                | epsilon
+
+<factor>      ::= NUMBER
+                | IDENT
+                | "-" <factor>
+                | "(" <expr> ")"

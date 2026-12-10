@@ -1,0 +1,632 @@
+USILang final project: full verification run
+Folder: /home/claude/cs379
+Python: CPython 3.13.18 (/usr/local/bin/python3)
+Platform: Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39
+Started: 2026-12-09 19:08:20
+
+==============================================================================
+$ python validate_bnf.py usilang.bnf
+[PA 1 Grammar] exit status 0
+------------------------------------------------------------------------------
+Checking required structure...
+
+  [PASS] <program> is defined
+  [PASS] <term> is defined
+  [PASS] <expr> is defined
+  [PASS] <statement> is defined
+  [PASS] <factor> is defined
+  [PASS] <declaration> is defined
+  [PASS] <assignment> is defined
+  [PASS] <program> is reachable from <program>
+  [PASS] <statement> is reachable from <program>
+  [PASS] <declaration> is reachable from <program>
+  [PASS] <assignment> is reachable from <program>
+  [PASS] <const_declaration> is reachable from <program>
+  [PASS] <expr> is reachable from <program>
+  [PASS] <expr_tail> is reachable from <program>
+  [PASS] <term> is reachable from <program>
+  [PASS] <term_tail> is reachable from <program>
+  [PASS] <factor> is reachable from <program>
+
+Building a reference parser from your grammar and testing valid programs...
+
+  [PASS] accepts valid snippet: 'let x = 5;'
+  [PASS] accepts valid snippet: 'let y = x + 1;\nx = y * 2;'
+  [PASS] accepts valid snippet: 'let x = ((((1))));'
+  [PASS] accepts valid snippet: 'let a = 1;\nlet b = 2;\na = a + b * 3;'
+  [PASS] accepts valid snippet: 'let z = (1 + 2) * (3 - 4) / 5;'
+  [PASS] accepts valid snippet: 'let letter = 3;'
+
+Testing invalid programs are correctly rejected...
+
+  [PASS] rejects invalid snippet: 'let = 5;'
+  [PASS] rejects invalid snippet: 'x 5;'
+  [PASS] rejects invalid snippet: 'let x = 5'
+  [PASS] rejects invalid snippet: 'let x = ;'
+  [PASS] rejects invalid snippet: 'x = (1 + 2;'
+  [PASS] rejects invalid snippet: 'let 5 = x;'
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA01
+  STUDENT: student
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwMXxzdHVkZW50fFBBU1N8N2Q5Mjc1ODEzODVlZTkwMA==
+============================================================
+
+==============================================================================
+$ python test_lexer.py
+[PA 2 Lexer] exit status 0
+------------------------------------------------------------------------------
+Testing tokenize() against fixed snippets...
+
+  [PASS] tokenize('let x = 12 + y3;') matches expected token sequence
+  [PASS] tokenize('let letter = 1;') matches expected token sequence
+  [PASS] tokenize('let a = 1;\nlet b = 2;') matches expected token sequence
+  [PASS] tokenize('let x = 5; # a comment about x\nx = 6;') matches expected token sequence
+  [PASS] tokenize('(1 - 2) * 3 / 4;') matches expected token sequence
+  [PASS] tokenize('') matches expected token sequence
+
+Testing error handling...
+
+  [PASS] tokenize() raises LexError mentioning the offending character and line
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA02
+  STUDENT: student
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwMnxzdHVkZW50fFBBU1N8N2I1YWE4ZTkwYjA3OTIyMQ==
+============================================================
+
+==============================================================================
+$ python test_parser.py
+[PA 3 Parser] exit status 0
+------------------------------------------------------------------------------
+Testing valid programs against expected AST shapes...
+
+  [PASS] 'x = 2 + 3 * 4;' parses with * nested deeper than + (correct precedence)
+  [PASS] '1 - 2 - 3' is left-associative: ((1 - 2) - 3)
+  [PASS] deeply nested parens collapse to the inner value
+  [PASS] multi-statement program produces 3 correctly-typed top-level statements
+
+Testing invalid programs raise ParseError...
+
+  [PASS] '(2 + 3;' raises ParseError
+  [PASS] 'let = 5;' raises ParseError
+  [PASS] 'x 5;' raises ParseError
+  [PASS] 'let x = 5' raises ParseError
+  [PASS] 'let x = ;' raises ParseError
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA03
+  STUDENT: student
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwM3xzdHVkZW50fFBBU1N8NzU4ZDNkNDA0Mjk0NDU4Yw==
+============================================================
+
+==============================================================================
+$ python test_symtable.py
+[PA 4 Names] exit status 0
+------------------------------------------------------------------------------
+Testing Environment directly...
+
+  [PASS] resolve() finds a name defined in the same scope
+  [PASS] duplicate-declaration error mentions both line 4 and the original line 1
+  [PASS] resolve() climbs to the parent scope when not found locally
+  [PASS] shadowing a parent-scope name in a child scope does not raise
+  [PASS] resolve() raises SemanticError for a totally undefined name
+
+Testing check_program on valid programs...
+
+  [PASS] valid program checks cleanly: 'let x = 5;'
+  [PASS] valid program checks cleanly: 'let x = 5;\nlet y = x + 1;\nx = y * 2;'
+  [PASS] valid program checks cleanly: 'let a = 1;\nlet b = a + 1;\nlet c = a + b;'
+
+Replaying the Part A, Question 2 trace...
+
+  [PASS] redeclaring x on line 4 raises SemanticError mentioning lines 4 and 1
+
+Testing semantic errors are caught (use-before-declare, undeclared assignment)...
+
+  [PASS] 'y = x + 1;' raises SemanticError
+  [PASS] 'let x = x;' raises SemanticError
+  [PASS] 'let x = 1;
+y = x + 1;' raises SemanticError
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA04
+  STUDENT: student
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwNHxzdHVkZW50fFBBU1N8OWFjY2EyODE1YTlkNWYzMw==
+============================================================
+
+==============================================================================
+$ python test_scope_resolver.py
+[PA 5 Scope] exit status 0
+------------------------------------------------------------------------------
+Testing mode validation...
+
+  [PASS] an invalid mode string raises ValueError
+
+Testing static mode (lexical chain only)...
+
+  [PASS] static mode finds a name in the current scope
+  [PASS] static mode climbs to the lexical parent
+  [PASS] static mode raises SemanticError for an unresolvable name
+
+Testing dynamic mode (call stack, most-recent-first)...
+
+  [PASS] dynamic mode checks the MOST RECENT caller (index -1) first
+  [PASS] dynamic mode falls back through older callers if the newest doesn't define it
+  [PASS] dynamic mode falls back to the global environment
+  [PASS] dynamic mode raises SemanticError for an unresolvable name
+
+Replaying the Part A, Question 2 classic divergence case...
+
+  [PASS] static mode resolves B's free 'x' to the GLOBAL declaration (line 1)
+  [PASS] dynamic mode resolves B's free 'x' to A's LOCAL declaration (line 2)
+  [PASS] static and dynamic modes genuinely diverge on the same inputs
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA05
+  STUDENT: student
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwNXxzdHVkZW50fFBBU1N8YThlZjYyZDBlMTc1ZDMwOQ==
+============================================================
+
+==============================================================================
+$ python test_frames.py
+[PA 6 Frames] exit status 0
+------------------------------------------------------------------------------
+Running factorial(5) simulation...
+
+  [PASS] stack is empty after factorial(5) fully unwinds
+  [PASS] call stack reached exactly 5 live frames at maximum depth
+
+Checking dynamic_link correctness during a fresh factorial(4) run...
+
+  [PASS] each frame's dynamic_link matches the frame that actually called it
+  [PASS] the outermost frame's dynamic_link is None (nothing called it)
+
+Running the nested-function example...
+
+  [PASS] nested example: static_link points to the DEFINING scope (outer)
+  [PASS] nested example: dynamic_link points to the actual CALLER (relay)
+  [PASS] nested example: static_link and dynamic_link differ
+  [PASS] stack is empty after the nested example unwinds
+
+Testing CallStack.current()...
+
+  [PASS] current() returns the top frame without removing it
+  [PASS] current() didn't pop anything (stack still has 2 frames)
+
+ACTIVATION_RECORD_VERIFIED
+
+==============================================================================
+$ python test_parameters.py
+[PA 7 Parameters and closures] exit status 0
+------------------------------------------------------------------------------
+Testing swap(x, y) under all three binding modes (x=1, y=2 beforehand)...
+
+  [PASS] value mode: caller's x, y are UNCHANGED after the call (1, 2)
+  [PASS] reference mode: caller's x, y ARE swapped (2, 1)
+  [PASS] value-result mode: caller's x, y ARE swapped (2, 1), written back at return
+
+Testing the swap(x, x) aliasing case...
+
+  [PASS] reference mode: swap(x, x) leaves x correctly unchanged (5)
+  [PASS] value-result mode: swap(x, x) leaves x correctly unchanged (5)
+
+Testing asymmetric P(a, a) aliasing...
+
+  [PASS] reference P(a,a): shared slot ends at 12
+  [PASS] value-result P(a,a): left-to-right copy-back ends at 11
+
+Testing Cell identity and return-time visibility...
+
+  [PASS] value mode allocates a separate Cell
+  [PASS] value-mode assignment leaves caller at 10
+  [PASS] reference mode shares the caller Cell
+  [PASS] reference write is visible before return
+  [PASS] value-result starts with a private Cell
+  [PASS] value-result write is hidden before return
+  [PASS] value-result write appears at return
+
+Testing closures capture the DEFINING environment, not a value snapshot...
+
+  [PASS] all three closures return the CURRENT (final) value of i, not a snapshot
+
+Testing closures resolve free variables through defining_env, not caller_env...
+
+  [PASS] Closure.call resolves free variables via defining_env, ignoring caller_env entirely
+  [PASS] closure binds a call argument beside the captured environment
+  [PASS] a later closure call gets its own parameter value
+
+PARAMETER_BINDING_VERIFIED
+
+==============================================================================
+$ python test_dispatcher.py
+[PA 8 Dispatch] exit status 0
+------------------------------------------------------------------------------
+Building the VTable chain...
+
+Testing overrides and direct dispatch...
+
+  [PASS] Animal.speak() == '...'
+  [PASS] dispatch forwards receiver, arguments, and caller environment to Closure.call
+  [PASS] Animal.name() == 'Animal'
+  [PASS] Dog.speak() == 'Woof' (overridden)
+  [PASS] Puppy.name() == 'Puppy' (overridden)
+
+Testing inheritance fall-through (unoverridden methods)...
+
+  [PASS] Dog.name() falls through to Animal's implementation ('Animal')
+  [PASS] Puppy.speak() falls through to Dog's implementation ('Woof')
+
+Testing that unoverridden slots share the EXACT SAME callable (no duplication)...
+
+  [PASS] Dog's inherited 'name' slot IS Animal's 'name' closure (identity, not just equal)
+  [PASS] Puppy's inherited 'speak' slot IS Dog's 'speak' closure (identity)
+
+Testing dynamic dispatch: a Puppy held through any reference still resolves as a Puppy...
+
+  [PASS] dispatching on a Puppy instance resolves Puppy's OWN methods regardless of the holding variable
+
+Testing the polymorphism loop from Part A, Question 3...
+
+  [PASS] [Animal, Dog, Puppy] .name() loop == ['Animal', 'Animal', 'Puppy']
+
+Testing undefined method raises a clear error...
+
+  [PASS] error identifies both the class ('Animal') and the missing method ('fly')
+
+VTABLE_DISPATCH_VERIFIED
+
+==============================================================================
+$ python test_gc.py
+[PA 9 Heap] exit status 0
+------------------------------------------------------------------------------
+Replaying the Part A, Question 1 alias/reassignment trace...
+
+  [PASS] after 'let a = Dog();': live_count == 1
+  [PASS] after 'let b = a;': D1 alive, live_count still 1
+  [PASS] after 'let c = Dog();': live_count == 2
+  [PASS] after 'b = c;': D1 still alive (a still holds it), live_count == 2
+  [PASS] after 'a = null;': D1 is freed
+  [PASS] after 'a = null;': live_count == 1 (only D2 remains)
+
+Testing cascading decref on a chained structure...
+
+  [PASS] chain of 3 allocated: live_count == 3
+  [PASS] dropping the head reference cascades to free the whole chain (live_count == 0)
+  [PASS] tail is no longer alive after the cascade
+
+Replaying the Part A, Question 2 cyclic-structure case (expected to leak)...
+
+  [PASS] refcounting ALONE does not collect the cycle -- both nodes remain alive after both variables go out of scope
+  (this is the expected, documented failure of pure reference counting -- not a bug in your GCHeap)
+
+GC_HEAP_VERIFIED
+
+==============================================================================
+$ python test_channels.py
+[PA 10 Channels] exit status 0
+------------------------------------------------------------------------------
+Replaying the Part A, Question 1 bounded put/get trace...
+
+  [PASS] put(3) blocks while the capacity-2 buffer already holds 2 items
+  [PASS] first get() returns the OLDEST item (FIFO order: h1)
+  [PASS] put(3) unblocks and completes once a slot frees up
+  [PASS] remaining gets drain h2 then h3, in FIFO order
+  [PASS] bounded trace releases all references
+
+Testing close() semantics...
+
+  [PASS] get() on an empty, closed channel returns Channel.CLOSED instead of blocking
+  [PASS] get() still drains a value that was buffered before close()
+  [PASS] only after draining does get() return CLOSED
+  [PASS] close and drain leave no live handles
+  [PASS] a full channel blocks the second producer before close
+  [PASS] close wakes a blocked producer and rejects its put
+  [PASS] rejected put leaves the creator reference alive
+  [PASS] close preserves an already buffered value
+  [PASS] closed put path leaves no live handles
+
+Running producer/consumer stress test (300 values, 5 consumers, capacity-1 channel)...
+
+  [PASS] every one of 300 values delivered exactly once
+  [PASS] no handle was delivered twice
+  [PASS] GCHeap is fully drained after the run (no leaked references, nothing left buffered)
+  [PASS] driver terminated cleanly without deadlock (took 0.02s)
+
+CHANNEL_SYNC_VERIFIED
+
+==============================================================================
+$ python test_gc_integration.py
+[PA 9 interpreter hooks] exit status 0
+------------------------------------------------------------------------------
+Variable assignment hook (Part A Q1 trace through Cells)...
+
+  [PASS] let b = a; -> D1 refcount 2
+  [PASS] b = c; -> D1 refcount 1, D2 refcount 2
+  [PASS] a = null; -> D1 freed
+  [PASS] self-assignment c = c; keeps D2 alive
+
+Field writes and cascading decref through USIObject...
+
+  [PASS] one decref on the head frees the whole 3-object chain
+
+Parameter binding and frame pop (PA 6/PA 7 hooks)...
+
+  [PASS] value parameter adds a reference (refcount 3)
+  [PASS] popping the frame releases only the value parameter (refcount back to 2)
+  [PASS] the caller's reference-mode variable is untouched
+
+Cycle is reported, not hidden...
+
+  [PASS] cycle survives with refcounts (1, 1): the documented refcounting leak
+
+GC_INTEGRATION_VERIFIED
+
+==============================================================================
+$ python run_event.py examples/event.txt
+[CLI examples/event.txt (expect exit 0)] exit status 0
+------------------------------------------------------------------------------
+attendees = 15
+
+==============================================================================
+$ python run_event.py examples/event_five.txt
+[CLI examples/event_five.txt (expect exit 0)] exit status 0
+------------------------------------------------------------------------------
+attendees = 23
+
+==============================================================================
+$ python run_event.py examples/const_event.txt
+[CLI examples/const_event.txt (expect exit 0)] exit status 0
+------------------------------------------------------------------------------
+attendees = 15
+
+==============================================================================
+$ python run_event.py examples/budget.txt
+[CLI examples/budget.txt (expect exit 0)] exit status 0
+------------------------------------------------------------------------------
+net = 215
+
+==============================================================================
+$ python run_event.py examples/bad_token.txt
+[CLI examples/bad_token.txt (expect exit 2)] exit status 2
+------------------------------------------------------------------------------
+
+[stderr]
+error [lexer (PA 2)]: Line 3: unexpected character '@'.
+
+==============================================================================
+$ python run_event.py examples/bad_syntax.txt
+[CLI examples/bad_syntax.txt (expect exit 3)] exit status 3
+------------------------------------------------------------------------------
+
+[stderr]
+error [parser (PA 3)]: Line 3: expected RPAREN (')') to close the '(' opened on line 3, found SEMI (';').
+
+==============================================================================
+$ python run_event.py examples/bad_name.txt
+[CLI examples/bad_name.txt (expect exit 4)] exit status 4
+------------------------------------------------------------------------------
+
+[stderr]
+error [name check (PA 4)]: Use of undeclared variable 'group' (line 3).
+
+==============================================================================
+$ python run_event.py examples/zero_divide.txt
+[CLI examples/zero_divide.txt (expect exit 5)] exit status 5
+------------------------------------------------------------------------------
+
+[stderr]
+error [evaluation (PA 7 runtime)]: Line 3: division by zero (12 / 0).
+
+==============================================================================
+$ python run_event.py examples/const_reassign.txt
+[CLI examples/const_reassign.txt (expect exit 4)] exit status 4
+------------------------------------------------------------------------------
+
+[stderr]
+error [name check (PA 4)]: Cannot assign to constant 'SEATS_PER_TABLE' (line 4; declared const on line 2).
+
+==============================================================================
+$ python run_event.py examples/const_no_init.txt
+[CLI examples/const_no_init.txt (expect exit 3)] exit status 3
+------------------------------------------------------------------------------
+
+[stderr]
+error [parser (PA 3)]: Line 2: expected '=' after the constant's name (a const must be initialized), found SEMI (';').
+
+==============================================================================
+$ python run_event.py examples/const_duplicate.txt
+[CLI examples/const_duplicate.txt (expect exit 4)] exit status 4
+------------------------------------------------------------------------------
+
+[stderr]
+error [name check (PA 4)]: Duplicate declaration of 'tables' (line 3; originally declared line 2).
+
+==============================================================================
+$ python test_extended_parser.py
+[Extension tests] exit status 0
+------------------------------------------------------------------------------
+Final project: const extension parser tests
+
+  [PASS] test_positive_simple_const_ast_and_value
+  [PASS] test_positive_const_with_precedence_ast_and_value
+  [PASS] test_positive_const_used_by_let_and_assignment
+  [PASS] test_positive_const_with_unary_minus_and_parens
+  [PASS] test_positive_const_saved_example_file
+  [PASS] test_negative_const_missing_initializer
+  [PASS] test_negative_const_missing_name
+  [PASS] test_negative_const_missing_semicolon
+  [PASS] test_negative_const_keyword_cannot_be_a_name
+
+9/9 passed (5 positive, 4 negative)
+EXTENDED_PARSER_VERIFIED
+
+==============================================================================
+$ python test_negative_cases.py
+[Negative tests] exit status 0
+------------------------------------------------------------------------------
+Final project: negative cases
+
+Source programs through the full pipeline (expected stage -> actual diagnostic):
+  [PASS] invalid token '@': LexError at lexer (PA 2)
+         Line 1: unexpected character '@'.
+  [PASS] invalid token '$' on line 2: LexError at lexer (PA 2)
+         Line 2: unexpected character '$'.
+  [PASS] malformed grammar: unclosed '(': ParseError at parser (PA 3)
+         Line 1: expected RPAREN (')') to close the '(' opened on line 1, found SEMI (';').
+  [PASS] malformed grammar: missing '=': ParseError at parser (PA 3)
+         Line 1: expected '=' after the declared name, found NUMBER ('5').
+  [PASS] malformed grammar: dangling operator: ParseError at parser (PA 3)
+         Line 1: expected an expression (NUMBER, IDENT, '-', or '('), found SEMI (';').
+  [PASS] undeclared name: SemanticError at name check (PA 4)
+         Use of undeclared variable 'x' (line 1).
+  [PASS] assignment to undeclared name: SemanticError at name check (PA 4)
+         Use of undeclared variable 'b' (line 2).
+  [PASS] duplicate declaration: SemanticError at name check (PA 4)
+         Duplicate declaration of 'x' (line 2; originally declared line 1).
+  [PASS] division by zero: USILangRuntimeError at evaluation (PA 7 runtime)
+         Line 2: division by zero (4 / 0).
+  [PASS] const without initializer: ParseError at parser (PA 3)
+         Line 1: expected '=' after the constant's name (a const must be initialized), found SEMI (';').
+  [PASS] const without a name: ParseError at parser (PA 3)
+         Line 1: expected an identifier after 'const', found ASSIGN ('=').
+  [PASS] assignment to a const: SemanticError at name check (PA 4)
+         Cannot assign to constant 'k' (line 2; declared const on line 1).
+  [PASS] const redeclares a let name: SemanticError at name check (PA 4)
+         Duplicate declaration of 'k' (line 2; originally declared line 1).
+  [PASS] const used before it is declared: SemanticError at name check (PA 4)
+         Use of undeclared variable 'K' (line 1).
+
+Runtime-API, extension backstop, and CLI checks:
+  [PASS] test_wrong_arity_closure_call
+  [PASS] test_wrong_arity_bind_parameters
+  [PASS] test_undefined_method
+  [PASS] test_const_runtime_backstop
+  [PASS] test_cli_rejections_exit_nonzero
+  [PASS] test_cli_valid_runs_exit_zero
+
+CLI exit statuses:
+  examples/bad_token.txt        exit 2 (expected 2)  error [lexer (PA 2)]: Line 3: unexpected character '@'.
+  examples/bad_syntax.txt       exit 3 (expected 3)  error [parser (PA 3)]: Line 3: expected RPAREN (')') to close the '(' opened on line 3, found SEMI (';').
+  examples/bad_name.txt         exit 4 (expected 4)  error [name check (PA 4)]: Use of undeclared variable 'group' (line 3).
+  examples/zero_divide.txt      exit 5 (expected 5)  error [evaluation (PA 7 runtime)]: Line 3: division by zero (12 / 0).
+  examples/const_reassign.txt   exit 4 (expected 4)  error [name check (PA 4)]: Cannot assign to constant 'SEATS_PER_TABLE' (line 4; declared const on line 2).
+  examples/const_no_init.txt    exit 3 (expected 3)  error [parser (PA 3)]: Line 2: expected '=' after the constant's name (a const must be initialized), found SEMI (';').
+  examples/const_duplicate.txt  exit 4 (expected 4)  error [name check (PA 4)]: Duplicate declaration of 'tables' (line 3; originally declared line 2).
+
+20/20 passed
+NEGATIVE_CASES_VERIFIED
+
+==============================================================================
+$ python measure.py
+[Measurements] exit status 0
+------------------------------------------------------------------------------
+# Measurements
+
+- Command: `python measure.py`
+- Python: CPython 3.13.18 on Linux 6.18.44-fc-v1478 (x86_64)
+- Timer: `time.perf_counter`, units milliseconds (ms); stage timings repeated 9 times
+- Run at: 2026-12-09 19:08:26
+
+## 1. Stage timings
+
+Input: `results/measure_input.txt`, generated by `make_program(2000)`: 4006 lines, 206,781 characters, 80,027 tokens, 4,005 statements. It uses const, let, assignment, + - * /, unary minus, and parentheses. The final statement leaves `total = 47425`.
+
+| Stage | Median (ms) | Min (ms) | Share of median total |
+|---|---:|---:|---:|
+| lexer (tokenize) | 52.26 | 50.45 | 55.4% |
+| parser (parse) | 30.21 | 27.13 | 32.0% |
+| name check (check_program) | 4.98 | 4.60 | 5.3% |
+| evaluation (execute) | 6.92 | 6.35 | 7.3% |
+| **whole pipeline** | **94.37** | | 100% |
+
+Largest measured stage: **lexer (tokenize)** (55.4% of the pipeline).
+
+cProfile of one full pipeline run (top functions by internal time):
+
+| Function | Calls | Internal time (ms) |
+|---|---:|---:|
+| `lexer.py:66(tokenize)` | 1 | 116.7 |
+| `parser.py:137(parse_expr)` | 12005 | 37.8 |
+| `<method 'match' of 're.Pattern' objects>` | 138049 | 34.4 |
+| `parser.py:106(parse_factor)` | 36006 | 33.4 |
+| `interpreter.py:62(evaluate)` | 50007 | 29.9 |
+| `parser.py:128(parse_term)` | 24005 | 28.6 |
+| `symtable.py:84(_check_expr)` | 52007 | 26.5 |
+| `<built-in method builtins.isinstance>` | 244040 | 19.6 |
+
+## 2. PA 9 heap under load
+
+Workload: 2,000 linked chains of 10 `USIObject` nodes (each node owns the next through a field), plus 500 deliberate 2-node cycles (`a.next = b; b.prev = a`). Total allocated: 21,000 objects. Then every root reference is released with one `decref` each.
+
+| Measurement | Value |
+|---|---:|
+| Peak `GCHeap.live_count()` | 21,000 |
+| `live_count()` after releasing all roots | 1,000 |
+| Expected retained (2 x cycles) | 1,000 |
+| Build time (ms) | 19.79 |
+| Release time incl. cascades (ms) | 10.48 |
+
+Every chain was reclaimed by its single root `decref` (cascading decref). The 1,000 objects still live are exactly the 500 2-node cycles: after their roots are released each node still holds a refcount of 1 from its partner's field, so pure reference counting can never free them (PA 9 Part A Q2). A tracing (mark-and-sweep) collector would reclaim them.
+
+## 3. PA 10 channel throughput
+
+One producer allocates, `put`s, and releases 20,000 heap handles; consumers `get` and release them.
+
+| Capacity | Consumers | Messages | Elapsed (s) | Throughput (msg/s) | Live after |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 20,000 | 1.211 | 16,515 | 0 |
+| 1 | 4 | 20,000 | 1.085 | 18,435 | 0 |
+| 16 | 1 | 20,000 | 0.122 | 164,378 | 0 |
+| 16 | 4 | 20,000 | 0.171 | 117,282 | 0 |
+| 256 | 1 | 20,000 | 0.050 | 396,048 | 0 |
+| 256 | 4 | 20,000 | 0.049 | 411,571 | 0 |
+
+Fastest: capacity 256, 4 consumer(s), 411,571 msg/s. Slowest: capacity 1, 1 consumer(s), 16,515 msg/s.
+
+## 4. Largest bottleneck
+
+**The largest measured bottleneck is the lexer (tokenize) stage: 52.26 ms of the 94.37 ms pipeline (55.4%).** The lexer's Python loop runs once per regular-expression match: 138,049 matches for 80,027 tokens, because every whitespace run and every newline is a match of its own. Each iteration does interpreted work: `m.lastgroup`, `m.group()`, a branch on the token kind, a keyword lookup for identifiers, and a `Token` dataclass allocation. The compiled regex engine is fast (cProfile: the regex `match` calls themselves take only about 34 ms). Most of the time goes to the per-match Python overhead and object creation around it, not to pattern matching. The parser is second: recursive descent makes several Python calls per operand (expr -> term -> factor). Name checking and evaluation are cheap single walks of an already-built tree. All four stages are linear in input size, so the remedy is constant-factor work, for example fewer Python-level operations per token, rather than a different algorithm.
+
+Outside the language pipeline, the most expensive operation per item is a PA 10 channel hand-off at capacity 1: about 60.6 microseconds per message, versus 2.4 at capacity 256. With a one-slot buffer almost every `put` and `get` blocks and needs a condition-variable wake-up and a thread switch, and each message also takes the heap lock twice for incref/decref. Bigger buffers spread one wake-up across many messages. Extra consumers do not help because CPython's GIL runs only one thread's Python code at a time.
+
+Saved: results/measurements.md and results/measure_input.txt
+
+==============================================================================
+SUMMARY: 25/25 steps passed
+  [PASS] PA 1 Grammar                       python validate_bnf.py usilang.bnf
+  [PASS] PA 2 Lexer                         python test_lexer.py
+  [PASS] PA 3 Parser                        python test_parser.py
+  [PASS] PA 4 Names                         python test_symtable.py
+  [PASS] PA 5 Scope                         python test_scope_resolver.py
+  [PASS] PA 6 Frames                        python test_frames.py
+  [PASS] PA 7 Parameters and closures       python test_parameters.py
+  [PASS] PA 8 Dispatch                      python test_dispatcher.py
+  [PASS] PA 9 Heap                          python test_gc.py
+  [PASS] PA 10 Channels                     python test_channels.py
+  [PASS] PA 9 interpreter hooks             python test_gc_integration.py
+  [PASS] CLI examples/event.txt             python run_event.py examples/event.txt
+  [PASS] CLI examples/event_five.txt        python run_event.py examples/event_five.txt
+  [PASS] CLI examples/const_event.txt       python run_event.py examples/const_event.txt
+  [PASS] CLI examples/budget.txt            python run_event.py examples/budget.txt
+  [PASS] CLI examples/bad_token.txt         python run_event.py examples/bad_token.txt
+  [PASS] CLI examples/bad_syntax.txt        python run_event.py examples/bad_syntax.txt
+  [PASS] CLI examples/bad_name.txt          python run_event.py examples/bad_name.txt
+  [PASS] CLI examples/zero_divide.txt       python run_event.py examples/zero_divide.txt
+  [PASS] CLI examples/const_reassign.txt    python run_event.py examples/const_reassign.txt
+  [PASS] CLI examples/const_no_init.txt     python run_event.py examples/const_no_init.txt
+  [PASS] CLI examples/const_duplicate.txt   python run_event.py examples/const_duplicate.txt
+  [PASS] Extension tests                    python test_extended_parser.py
+  [PASS] Negative tests                     python test_negative_cases.py
+  [PASS] Measurements                       python measure.py
+Finished: 2026-12-09 19:08:26

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="840" viewBox="0 0 1240 840" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d8b40"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+  </defs>
+  <style>
+    .t { font-size: 15px; font-weight: bold; fill: #1a1a1a; }
+    .s { font-size: 12px; fill: #333; }
+    .m { font-size: 11.5px; fill: #333; font-family: DejaVu Sans Mono, Consolas, monospace; }
+    .h { font-size: 13px; font-weight: bold; fill: #555; letter-spacing: 1px; }
+    .ext { fill: #fff1df; stroke: #d9822b; stroke-width: 2.6; }
+    .rt { fill: #eef7ee; stroke: #3d8b40; stroke-width: 1.6; }
+    .io { fill: #f4f4f4; stroke: #666; stroke-width: 1.4; }
+    .err { fill: #fdecea; stroke: #b3261e; stroke-width: 1.4; }
+  </style>
+  <rect x="0" y="0" width="1240" height="840" fill="#ffffff"/>
+  <text x="30" y="38" font-size="22" font-weight="bold" fill="#111">USILang final project: architecture</text>
+  <text x="30" y="60" class="s">Orange = pipeline stage CHANGED by the const extension (grammar + all four stages).  Red = rejection path.  Green = PA 5-10 runtime components.  Gray = input/output.</text>
+
+  <text x="30" y="92" class="h">CONNECTED PIPELINE  (python run_event.py examples/event.txt)</text>
+  <rect x="215" y="102" width="385" height="42" rx="8" class="ext"/>
+  <text x="407" y="120" text-anchor="middle" class="t">PA 1 Grammar  usilang.bnf</text>
+  <text x="407" y="137" text-anchor="middle" class="s">specifies the tokens and syntax; + &lt;const_declaration&gt;</text>
+  <line x1="300" y1="144" x2="300" y2="158" stroke="#777" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrGray)"/>
+  <line x1="510" y1="144" x2="510" y2="158" stroke="#777" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrGray)"/>
+
+  <rect x="30" y="175" width="150" height="80" rx="8" class="io"/>
+  <text x="105" y="200" text-anchor="middle" class="t">Source file</text>
+  <text x="105" y="220" text-anchor="middle" class="m">examples/*.txt</text>
+  <text x="105" y="240" text-anchor="middle" class="m">run_event.py</text>
+  <rect x="215" y="160" width="170" height="110" rx="8" class="ext"/>
+  <text x="300.0" y="185" text-anchor="middle" class="t">PA 2 Lexer</text>
+  <text x="300.0" y="205" text-anchor="middle" class="m">lexer.py</text>
+  <text x="300.0" y="225" text-anchor="middle" class="s">text to Tokens</text>
+  <text x="300.0" y="245" text-anchor="middle" class="s">+ CONST keyword</text>
+  <rect x="420" y="160" width="180" height="110" rx="8" class="ext"/>
+  <text x="510.0" y="185" text-anchor="middle" class="t">PA 3 Parser</text>
+  <text x="510.0" y="205" text-anchor="middle" class="m">parser.py</text>
+  <text x="510.0" y="225" text-anchor="middle" class="s">Tokens to AST</text>
+  <text x="510.0" y="245" text-anchor="middle" class="s">+ ConstDeclaration node</text>
+  <rect x="635" y="160" width="200" height="110" rx="8" class="ext"/>
+  <text x="735.0" y="185" text-anchor="middle" class="t">PA 4 Name check</text>
+  <text x="735.0" y="205" text-anchor="middle" class="m">symtable.py</text>
+  <text x="735.0" y="225" text-anchor="middle" class="s">metadata Env: name to line</text>
+  <text x="735.0" y="245" text-anchor="middle" class="s">+ rejects assign to const</text>
+  <rect x="870" y="160" width="210" height="110" rx="8" class="ext"/>
+  <text x="975.0" y="185" text-anchor="middle" class="t">Evaluation</text>
+  <text x="975.0" y="205" text-anchor="middle" class="m">interpreter.py</text>
+  <text x="975.0" y="225" text-anchor="middle" class="s">runtime Env: name to Cell</text>
+  <text x="975.0" y="245" text-anchor="middle" class="s">+ ConstCell (read-only)</text>
+
+  <rect x="1110" y="175" width="110" height="80" rx="8" class="io"/>
+  <text x="1165" y="203" text-anchor="middle" class="t">stdout</text>
+  <text x="1165" y="225" text-anchor="middle" class="m">attendees</text>
+  <text x="1165" y="241" text-anchor="middle" class="m">= 15</text>
+  <line x1="180" y1="215" x2="213" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="385" y1="215" x2="418" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="600" y1="215" x2="633" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="835" y1="215" x2="868" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1080" y1="215" x2="1108" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="215" y="300" width="170" height="48" rx="6" class="err"/>
+  <text x="300.0" y="320" text-anchor="middle" class="s">LexError</text>
+  <text x="300.0" y="338" text-anchor="middle" class="m">exit 2</text>
+  <rect x="420" y="300" width="180" height="48" rx="6" class="err"/>
+  <text x="510.0" y="320" text-anchor="middle" class="s">ParseError</text>
+  <text x="510.0" y="338" text-anchor="middle" class="m">exit 3</text>
+  <rect x="635" y="300" width="200" height="48" rx="6" class="err"/>
+  <text x="735.0" y="320" text-anchor="middle" class="s">SemanticError</text>
+  <text x="735.0" y="338" text-anchor="middle" class="m">exit 4</text>
+  <rect x="870" y="300" width="170" height="48" rx="6" class="err"/>
+  <text x="955.0" y="320" text-anchor="middle" class="s">USILangRuntimeError</text>
+  <text x="955.0" y="338" text-anchor="middle" class="m">exit 5</text>
+
+  <line x1="300" y1="270" x2="300" y2="298" stroke="#b3261e" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <line x1="510" y1="270" x2="510" y2="298" stroke="#b3261e" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <line x1="735" y1="270" x2="735" y2="298" stroke="#b3261e" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <line x1="955" y1="270" x2="955" y2="298" stroke="#b3261e" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="30" y="318" class="s" fill="#b3261e">rejected program:</text>
+  <text x="30" y="336" class="m" fill="#b3261e">stderr: error [stage]</text>
+
+  <text x="30" y="380" class="h">RUNTIME COMPONENTS  (PA 5-10)</text>
+  <polyline points="1062,270 1062,400 382,400 382,428" fill="none" stroke="#3d8b40" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <line x1="637" y1="400" x2="637" y2="428" stroke="#3d8b40" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="420" y="392" class="s" fill="#2f6f32">interpreter.py runs inside a PA 6 &lt;main&gt; frame and stores PA 7 Cells via assign_through</text>
+
+  <rect x="30" y="430" width="215" height="100" rx="8" class="rt"/>
+  <text x="137.5" y="455" text-anchor="middle" class="t">PA 5 Scope resolver</text>
+  <text x="137.5" y="475" text-anchor="middle" class="m">scope_resolver.py</text>
+  <text x="137.5" y="495" text-anchor="middle" class="s">static and dynamic lookup</text>
+  <text x="137.5" y="513" text-anchor="middle" class="s">over PA 4 Environments</text>
+  <rect x="275" y="430" width="215" height="100" rx="8" class="rt"/>
+  <text x="382.5" y="455" text-anchor="middle" class="t">PA 6 Frames</text>
+  <text x="382.5" y="475" text-anchor="middle" class="m">frames.py</text>
+  <text x="382.5" y="495" text-anchor="middle" class="s">ActivationRecord, CallStack</text>
+  <text x="382.5" y="513" text-anchor="middle" class="s">pop releases heap handles</text>
+  <rect x="520" y="430" width="235" height="100" rx="8" class="rt"/>
+  <text x="637.5" y="455" text-anchor="middle" class="t">PA 7 Params and closures</text>
+  <text x="637.5" y="475" text-anchor="middle" class="m">parameters.py</text>
+  <text x="637.5" y="495" text-anchor="middle" class="s">Cell, assign_through, modes,</text>
+  <text x="637.5" y="513" text-anchor="middle" class="s">Closure.call (ArityError)</text>
+  <rect x="785" y="430" width="215" height="100" rx="8" class="rt"/>
+  <text x="892.5" y="455" text-anchor="middle" class="t">PA 8 Dispatcher</text>
+  <text x="892.5" y="475" text-anchor="middle" class="m">dispatcher.py</text>
+  <text x="892.5" y="495" text-anchor="middle" class="s">VTables, USIObject, dispatch</text>
+  <text x="892.5" y="513" text-anchor="middle" class="s">(MethodNotFoundError)</text>
+  <rect x="275" y="580" width="350" height="100" rx="8" class="rt"/>
+  <text x="450.0" y="605" text-anchor="middle" class="t">PA 9 Heap (reference counting)</text>
+  <text x="450.0" y="625" text-anchor="middle" class="m">gc_heap.py</text>
+  <text x="450.0" y="645" text-anchor="middle" class="s">HeapRef handles, cascading decref; hooks:</text>
+  <text x="450.0" y="663" text-anchor="middle" class="s">store, write_field, release_frame on pop</text>
+  <rect x="665" y="580" width="335" height="100" rx="8" class="rt"/>
+  <text x="832.5" y="605" text-anchor="middle" class="t">PA 10 Channels</text>
+  <text x="832.5" y="625" text-anchor="middle" class="m">channels.py</text>
+  <text x="832.5" y="645" text-anchor="middle" class="s">bounded FIFO, condition variables,</text>
+  <text x="832.5" y="663" text-anchor="middle" class="s">incref on put, ownership moves on get</text>
+
+  <line x1="245" y1="480" x2="273" y2="480" stroke="#777" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="490" y1="480" x2="518" y2="480" stroke="#777" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="755" y1="480" x2="783" y2="480" stroke="#777" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="382" y1="578" x2="382" y2="532" stroke="#777" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="560" y1="578" x2="600" y2="532" stroke="#777" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="600" y1="578" x2="880" y2="532" stroke="#777" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="663" y1="630" x2="627" y2="630" stroke="#777" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <text x="1015" y="470" class="s" fill="#555">Gray arrows = builds on /</text>
+  <text x="1015" y="487" class="s" fill="#555">is used by. All share the</text>
+  <text x="1015" y="504" class="s" fill="#555">PA 4 Environment and</text>
+  <text x="1015" y="521" class="s" fill="#555">PA 7 Cell types.</text>
+
+  <rect x="30" y="715" width="1190" height="105" rx="8" fill="#fafafa" stroke="#999" stroke-dasharray="4,3"/>
+  <text x="45" y="740" class="h">VERIFICATION  (python run_all.py --user USERNAME  saves results/test_output.txt)</text>
+  <text x="45" y="764" class="m">validate_bnf.py, test_lexer.py ... test_channels.py : the original PA 1-10 checks, assertions unchanged</text>
+  <text x="45" y="783" class="m">test_extended_parser.py : const AST shapes + evaluation     test_negative_cases.py : error class, stage, exit code</text>
+  <text x="45" y="802" class="m">measure.py : stage timings, heap under load, channel throughput  (saves results/measurements.md)</text>
+</svg>

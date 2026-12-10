@@ -1,0 +1,11 @@
+# A larger valid program: integer division truncates toward zero,
+# unary minus, nesting, comments, and consts together.
+const TICKET = 25;
+const FEE_PERCENT = 8;
+let groups = 5;
+let attendees = 2 + groups * 4;
+let gross = attendees * TICKET;
+let fees = gross * FEE_PERCENT / 100;
+let refunds = -(3 * TICKET);
+let net = gross - fees + refunds;
+net = net / 2;

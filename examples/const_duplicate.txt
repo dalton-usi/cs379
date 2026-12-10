@@ -1,0 +1,3 @@
+# Extension (invalid): a const cannot redeclare a name in the same scope.
+let tables = 3;
+const tables = 4;

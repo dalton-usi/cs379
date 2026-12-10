@@ -1,0 +1,4 @@
+# Extension (invalid): assigning to a const is rejected by the name checker.
+const SEATS_PER_TABLE = 4;
+let tables = 3;
+SEATS_PER_TABLE = 6;

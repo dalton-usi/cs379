@@ -1,0 +1,7 @@
+# Extension example: const declarations.
+# SEATS_PER_TABLE and HOSTS can never be reassigned.
+const SEATS_PER_TABLE = 4;
+const HOSTS = 2;
+let tables = 3;
+let attendees = HOSTS + tables * SEATS_PER_TABLE;
+attendees = attendees + 1;

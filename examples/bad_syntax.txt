@@ -1,0 +1,3 @@
+# Malformed grammar: the "(" on line 3 is never closed.
+let groups = 3;
+let attendees = (2 + groups * 4;

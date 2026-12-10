@@ -1,0 +1,3 @@
+# Invalid token: "@" is not a USILang character.
+let groups = 3;
+let attendees = groups @ 4;

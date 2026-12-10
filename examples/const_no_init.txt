@@ -1,0 +1,2 @@
+# Extension (invalid): a const must be initialized, so this is a syntax error.
+const SEATS_PER_TABLE;

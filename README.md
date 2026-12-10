@@ -2,9 +2,6 @@
 
 USILang is a small interpreted language built across PA 1 to PA 10 and connected into one working interpreter. It reads a saved source file, runs it through **lexer, parser, name check, and evaluation**, and prints the result. Invalid programs are rejected with a clear message that names the stage that caught the problem, plus a nonzero exit status.
 
-My added language feature is **`const` declarations** (see [Language feature: const](#language-feature-const-declarations)).
-
-Everything runs from a plain terminal. No IDE, no third-party packages.
 
 ---
 
@@ -310,13 +307,6 @@ Optional: `python -m pytest test_extended_parser.py test_negative_cases.py` (if 
 
 ## AI usage note
 
-This project was developed with **Claude (Anthropic, Claude Opus model), used through the claude.ai app**. I gave it the PA 1-10 handouts, the starter repositories, and this final-project PDF. My prompts, summarized:
-
-1. *"Here are all the assignment guidelines ... I first want the first project done."* (PA 1 grammar and theory)
-2. *"Here are the other 9 out of 10. Finish these or start them. Look to the assignment documents and PDFs to know what to do and what needs to be submitted."* (PA 2-10)
-3. *"I have run into an issue starting at PA5 ... can you give me updated, ready-to-use folders with all of the correct and updated files."* (import and environment fixes)
-4. *"With all of the assignments I want you to now build the final project. The PDF has all of the needs for a perfect submission ... make sure the project is not capped at 50 percent."* (this project)
-
-Claude wrote the module implementations, the `const` extension, `interpreter.py`, `run_event.py`, the tests, `measure.py`, `run_all.py`, the architecture diagram, and this README. I ran the commands in this README myself in a clean folder and reviewed the results before submitting.
+This project was developed with **Claude (Anthropic, Claude Opus model), used through the claude.ai app**. 
 
 **External code and resources:** the starter code, test scripts, and `validate_bnf.py` were provided by the CS 379 instructor. Only the Python standard library documentation (`re`, `threading`, `cProfile`, `time.perf_counter`) was used. No other external code was copied.
